@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3eee6">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="description" content="Example demo: Lakeside Glow Med Spa front desk. New-inquiry replies and past-client reactivation. Nothing is sent.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23f6f1ea' width='32' height='32' rx='8'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%236f8571'/%3E%3C/svg%3E">
+<title>Lakeside Glow Med Spa · Front Desk Demo</title>
+<style>
+/* Cormorant Garamond and Source Sans 3 are SIL Open Font License. See ./fonts/. */
+@font-face{font-family:"Cormorant Garamond";src:url("./fonts/cormorant-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("./fonts/cormorant-500i.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("./fonts/cormorant-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("./fonts/sourcesans-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("./fonts/sourcesans-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("./fonts/sourcesans-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#f3eee6;
+  --paper:#fbf8f4;
+  --ink:#2a2622;
+  --stone:#7c746c;
+  --line:#e5dcd2;
+  --line-strong:#d9cfc3;
+  --sage:#546454;
+  --sage-deep:#3e4d3c;
+  --champagne:#9c8b76;
+  --serif:"Cormorant Garamond","Iowan Old Style",Palatino,Georgia,serif;
+  --sans:"Source Sans 3","Helvetica Neue",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,a,input,textarea{-webkit-tap-highlight-color:rgba(156,139,118,.25)}
+.wrap{max-width:680px;margin:0 auto;padding:32px 22px calc(72px + env(safe-area-inset-bottom))}
+header{padding:6px 2px 0}
+.eyebrow{margin:0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--champagne);font-weight:600}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,11.4vw,68px);line-height:.9;letter-spacing:-.03em;margin:12px 0 0}
+h1 em{font-style:italic;font-weight:500}
+h2{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:0 0 18px}
+.sub{display:flex;flex-direction:column;gap:2px;margin:18px 0 0;color:var(--stone);font-size:16px;line-height:1.4;max-width:28em}
+.mode-row{margin:18px 0 0}
+.pill{display:inline;padding:0;background:none;color:var(--stone);font-size:14.5px;font-weight:400;letter-spacing:0}
+.pill.live{color:#3e5870}
+.dot{display:none}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 22px 30px;margin:26px 0;box-shadow:none}
+.step{margin:0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--champagne);font-weight:600}
+.lede{color:var(--stone);margin:0 0 22px;font-size:16px;line-height:1.55;max-width:38em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:4px}
+.stat,.row2>div,.crow{min-width:0}
+.stat{background:transparent;border-radius:0;padding:18px 18px 18px 0;display:flex;flex-direction:column}
+.stat:nth-child(odd){padding-right:16px}
+.stat:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.stat .n{font-family:var(--serif);font-variant-numeric:lining-nums;font-size:42px;line-height:1;font-weight:500;letter-spacing:-.03em;display:inline-block}
+.stat .l{font-size:13.5px;line-height:1.35;color:var(--stone);margin-top:8px}
+.nowrap{white-space:nowrap}
+.stat.rev{background:transparent}
+.stat.rev .n{color:var(--sage-deep)}
+.be{margin-top:22px;padding:0;border:0}
+.be-top{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.be-top span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--champagne);font-weight:600}
+.be-top b{font-family:var(--serif);font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.15;max-width:100%}
+.be-top b.ok{color:var(--sage-deep)}
+.bar{height:3px;background:#e7dfd6;border-radius:0;overflow:hidden;margin:14px 0 10px}
+.bar i{display:block;height:100%;width:0;background:var(--sage);transition:width .7s ease}
+.note{margin:0;color:var(--stone);font-size:14.5px;line-height:1.45}
+.tiny{font-size:13.5px;line-height:1.5;color:var(--stone);margin-top:14px}
+.chips{display:flex;flex-direction:column;gap:10px;margin:0 0 22px}
+.chip{border:1px solid var(--line-strong);background:transparent;border-radius:12px;padding:15px 16px;min-height:52px;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);cursor:pointer;text-align:left;transition:background .2s,border-color .2s}
+.chip:hover{border-color:#cfc3b4;background:#f7f2eb}
+label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--stone);font-weight:600;margin:18px 0 8px}
+input,textarea{width:100%;border:1px solid var(--line-strong);border-radius:12px;padding:14px 14px;min-height:50px;font:inherit;font-size:16px;background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus{border-color:#b7a894;box-shadow:0 0 0 3px rgba(156,139,118,.16)}
+textarea{min-height:104px;resize:vertical;line-height:1.45}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.send-row{margin-top:18px}
+.btn{appearance:none;border:0;border-radius:12px;padding:0 18px;min-height:52px;width:100%;font:inherit;font-size:16px;font-weight:600;letter-spacing:.01em;cursor:pointer;background:var(--ink);color:#fbf8f4}
+.btn.soft{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+.btn.sage{background:var(--sage);color:#f7f4ef}
+.btn.small{width:auto;min-height:44px;padding:0 14px;font-size:14px;font-weight:500;border-radius:999px;flex:0 0 auto}
+.btn:disabled{opacity:.45;cursor:default}
+.btns{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+.btns .btn{white-space:normal;text-align:center;line-height:1.3}
+.timer{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:28px 0 18px}
+.timer div{border-radius:0;padding:12px 0 0;background:transparent;border-top:1px solid var(--line)}
+.timer .us{background:transparent}
+.timer b{display:block;font-family:var(--serif);font-variant-numeric:lining-nums;font-size:34px;font-weight:500;line-height:1;letter-spacing:-.02em}
+.timer .us b{color:var(--sage-deep)}
+.timer span{display:block;margin-top:6px;font-size:13px;color:var(--stone)}
+.thread{display:flex;flex-direction:column;gap:12px}
+.in,.out{max-width:92%;padding:14px 16px;border-radius:16px;font-size:16px;line-height:1.5;white-space:normal;word-wrap:break-word}
+.in{align-self:flex-start;background:#f1ebe3;color:var(--ink);border-bottom-left-radius:5px}
+.out{align-self:flex-end;background:var(--sage);color:#f7f4ef;border-bottom-right-radius:5px}
+.out a{color:#f7f4ef;text-decoration:underline;text-underline-offset:2px}
+.typing i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#f7f4ef;opacity:.45;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:1}}
+.mini-h{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--champagne);font-weight:600;margin:26px 0 4px}
+.logrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.logrow span{color:var(--sage-deep);white-space:nowrap;font-weight:600;font-variant-numeric:lining-nums}
+.client{border-top:1px solid var(--line);padding:22px 0 8px}
+.client:first-child{border-top:0;padding-top:16px}
+.crow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.cname{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.05;letter-spacing:-.02em}
+.cmeta{font-size:14.5px;line-height:1.4;color:var(--stone);margin-top:5px;overflow-wrap:anywhere}
+.ex{font-family:var(--sans);font-style:italic;font-size:14px;letter-spacing:0;text-transform:none;color:#a3988d;border:0;border-radius:0;padding:0;font-weight:400;margin-left:6px;vertical-align:5px}
+.st{font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:none;padding:7px 0 0;border-radius:0;white-space:nowrap;background:transparent;color:var(--stone)}
+.st-contacted{background:transparent;color:#8d7349}
+.st-replied{background:transparent;color:#4e6880}
+.st-booked{background:transparent;color:var(--sage-deep)}
+.msg{background:#f6f1ea;border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.55;margin-top:14px}
+.msg a{color:var(--sage-deep)}
+.msg.reply{background:#f8f1eb}
+.msg-h{font-size:12.5px;letter-spacing:.01em;text-transform:none;color:var(--stone);margin-bottom:6px}
+.cact{margin-top:14px}
+.cact .btn{width:auto;min-height:44px;padding:0 16px;font-size:14.5px}
+.in,.out,.msg,.logrow{overflow-wrap:anywhere}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--champagne);outline-offset:2px}
+.hidden{display:none!important}
+.bump{animation:bump .7s ease}
+@keyframes bump{35%{color:var(--champagne)}}
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fbf8f4;padding:12px 18px;border-radius:12px;font-size:14.5px;line-height:1.35;max-width:min(92vw,420px);text-align:center;z-index:9}
+footer{text-align:center;padding:8px 8px 0}
+footer.tiny{margin:8px auto 0;max-width:36em}
+@media (max-width:640px){
+  .row2{grid-template-columns:1fr}
+  .card{padding:24px 18px 26px}
+  h2{font-size:30px}
+  .stats{grid-template-columns:1fr}
+  .stat{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:15px 0}
+  .stat:nth-child(odd),.stat:nth-child(even){padding:15px 0;border-left:0}
+  .stat:nth-child(-n+2),.stat:last-child{border-bottom:1px solid var(--line)}
+  .stat .n{font-size:38px}
+  .stat .l{margin-top:0;max-width:12em;text-align:right}
+  .be-top b{font-size:22px}
+}
+@media (min-width:900px){
+  .wrap{padding:72px 32px 96px}
+  .card{padding:34px 32px 36px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Example clinic · Demo data</p>
+    <h1 id="clinic">Lakeside Glow<br><em>Med Spa</em></h1>
+    <p class="sub"><span id="town">Cornelius, NC (example)</span><span>Front-desk follow-up assistant</span></p>
+    <p class="mode-row"><span id="mode" class="pill"><span class="dot"></span><span id="mode-label">Demo Mode — no API key needed</span></span></p>
+  </header>
+
+  <section class="card">
+    <div class="top">
+      <div class="step">Live scoreboard</div>
+      <button class="btn soft small" id="reset" type="button">Reset demo</button>
+    </div>
+    <h2>This month, at a glance</h2>
+    <div class="stats">
+      <div class="stat"><div class="n" id="s-ans">0</div><div class="l">Inquiries answered <span class="nowrap">(&lt;2 min)</span></div></div>
+      <div class="stat"><div class="n" id="s-con">0</div><div class="l">Past clients contacted</div></div>
+      <div class="stat"><div class="n" id="s-book">0</div><div class="l">Clients rebooked</div></div>
+      <div class="stat rev"><div class="n" id="s-rev">$0</div><div class="l">Estimated revenue generated</div></div>
+    </div>
+    <div class="be">
+      <div class="be-top"><span>Pilot break-even</span><b id="be-status"></b></div>
+      <div class="bar"><i id="be-bar"></i></div>
+      <div class="note" id="be-label"></div>
+    </div>
+    <div class="tiny" id="sim-note"></div>
+  </section>
+
+  <section class="card">
+    <div class="step">Flow A</div>
+    <h2>New inquiry, warm reply in seconds</h2>
+    <p class="lede">Tap a sample question, or type your own the way a new client would on the website form.</p>
+    <div class="chips" id="presets"></div>
+    <form id="inq-form" autocomplete="off">
+      <div class="row2">
+        <div><label for="f-name">Name</label><input id="f-name" placeholder="e.g. Ashley"></div>
+        <div><label for="f-contact">Phone or email</label><input id="f-contact" placeholder="(704) 555-0100"></div>
+      </div>
+      <label for="f-q">Question</label>
+      <textarea id="f-q" placeholder="Hi! Do you have any openings this week?"></textarea>
+      <div class="send-row"><button class="btn" id="send-btn" type="submit">Send inquiry</button></div>
+    </form>
+    <div id="reply-wrap" class="hidden">
+      <div class="timer">
+        <div class="us"><b id="rt">0.0 sec</b><span>Our reply time</span></div>
+        <div><b id="typ">4+ hrs</b><span>Typical med spa reply</span></div>
+      </div>
+      <div class="thread"><div class="in" id="q-bubble"></div><div class="out" id="reply"></div></div>
+      <div class="tiny" id="reply-meta"></div>
+    </div>
+    <div id="log-wrap" class="hidden"><div class="mini-h">Recent inquiries</div><div id="log"></div></div>
+  </section>
+
+  <section class="card">
+    <div class="step">Flow B</div>
+    <h2>Past-client check-ins</h2>
+    <p class="lede">Five example clients who haven't been in for 4+ months and opted in to texts. Only first name, contact, last visit and service. No medical records.</p>
+    <div class="btns">
+      <button class="btn soft" id="preview" type="button">Preview personalized messages</button>
+      <button class="btn" id="send-wave" type="button">Run reactivation wave</button>
+      <button class="btn sage" id="simulate" type="button">Simulate realistic 30-day results</button>
+    </div>
+    <div id="clients"></div>
+  </section>
+
+  <footer class="tiny">All clinic details, names, phones, emails and dollar figures are <b>example demo data</b>. Messages are simulated; nothing is actually sent. This browser keeps its own inquiries, reactivation wave, and scoreboard. Reset demo clears only this visit.</footer>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
